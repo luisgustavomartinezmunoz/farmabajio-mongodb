@@ -1,0 +1,54 @@
+# FarmaBajio - Ejercicio 4: cluster con sharding
+#   1 servidor de configuracion (csrs)
+#   2 shards (shard1rs y shard2rs)
+#   1 router mongos, que es por donde se conectan las aplicaciones
+# Levantar con:  docker compose up -d   y despues  scripts\01_iniciar_cluster.ps1
+services:
+  configsvr:
+    image: mongo:7
+    container_name: fb-config
+    command: ["--configsvr", "--replSet", "csrs", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27031:27017"
+    volumes:
+      - cfg_datos:/data/db
+      - ./scripts:/scripts:ro
+
+  shard1:
+    image: mongo:7
+    container_name: fb-shard1
+    command: ["--shardsvr", "--replSet", "shard1rs", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27032:27017"
+    volumes:
+      - s1_datos:/data/db
+      - ./scripts:/scripts:ro
+
+  shard2:
+    image: mongo:7
+    container_name: fb-shard2
+    command: ["--shardsvr", "--replSet", "shard2rs", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27033:27017"
+    volumes:
+      - s2_datos:/data/db
+      - ./scripts:/scripts:ro
+
+  mongos:
+    image: mongo:7
+    container_name: fb-mongos
+    depends_on:
+      - configsvr
+      - shard1
+      - shard2
+    command: ["mongos", "--configdb", "csrs/configsvr:27017", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27030:27017"
+    restart: unless-stopped
+    volumes:
+      - ./scripts:/scripts:ro
+
+volumes:
+  cfg_datos:
+  s1_datos:
+  s2_datos:
