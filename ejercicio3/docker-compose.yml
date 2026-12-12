@@ -1,0 +1,38 @@
+# FarmaBajio - Ejercicio 3: Replica Set de MongoDB con tres servidores
+# Los tres nodos forman el replica set "rs0".
+# Levantar con:  docker compose up -d
+services:
+  mongo1:
+    image: mongo:7
+    container_name: fb-rs1
+    command: ["--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27021:27017"
+    volumes:
+      - rs1_datos:/data/db
+      - ./scripts:/scripts:ro
+
+  mongo2:
+    image: mongo:7
+    container_name: fb-rs2
+    command: ["--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27022:27017"
+    volumes:
+      - rs2_datos:/data/db
+      - ./scripts:/scripts:ro
+
+  mongo3:
+    image: mongo:7
+    container_name: fb-rs3
+    command: ["--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27023:27017"
+    volumes:
+      - rs3_datos:/data/db
+      - ./scripts:/scripts:ro
+
+volumes:
+  rs1_datos:
+  rs2_datos:
+  rs3_datos:
