@@ -1,0 +1,15 @@
+# FarmaBajio - Servidor MongoDB para la practica de Ingenieria de Datos
+# Levantar con:  docker compose up -d
+services:
+  mongo:
+    image: mongo:7
+    container_name: farmabajio-mongo
+    ports:
+      - "27019:27017"
+    volumes:
+      - mongo_datos:/data/db
+      - ./scripts:/scripts:ro
+    restart: unless-stopped
+
+volumes:
+  mongo_datos:
