@@ -1,4 +1,4 @@
-# Ejercicio 4 — Sharding
+#Ejercicio 4 — Sharding
 
 Un clúster chico que reparte la colección `ventas` entre dos servidores.
 
@@ -9,7 +9,7 @@ Un clúster chico que reparte la colección `ventas` entre dos servidores.
 | Shard 1 | `fb-shard1` | 27032 | Guarda una parte de las ventas |
 | Shard 2 | `fb-shard2` | 27033 | Guarda la otra parte |
 
-## Levantar y armar el clúster
+# Levantar y armar el clúster
 
 ```bash
 docker compose up -d
