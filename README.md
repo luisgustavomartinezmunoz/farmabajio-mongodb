@@ -1,6 +1,6 @@
-# Práctica de Ingeniería de Datos — FarmaBajío (MongoDB)
+#Examen de Ingeniería de Datos — FarmaBajío (MongoDB)
 
-Aquí están los archivos que usé para resolver la práctica. Todo corre con Docker, así que
+Todo corre con Docker, así que
 no hay que instalar MongoDB ni mongosh.
 
 - `ejercicio2/` — recetas médicas: validación con JSON Schema y 10,000 recetas con índice.
